@@ -1,0 +1,7 @@
+﻿azienda;invii;aperture;risposte;risposte positive;meeting;aziende contattate;tasso di apertura (%);tasso di risposta su invii (%);tasso di risposta per contatto (%);tasso di risposte positive (%)
+Azienda A;2;2;1;1;1;1;100,0;50,0;100,0;100,0
+Azienda B;2;2;1;0;0;1;100,0;50,0;100,0;0,0
+Azienda C;2;1;0;0;0;1;50,0;0,0;0,0;n.d.
+Azienda D;2;1;0;0;0;1;50,0;0,0;0,0;n.d.
+Azienda E;2;0;0;0;0;1;0,0;0,0;0,0;n.d.
+TOTALE;10;6;2;1;1;5;60,0;20,0;40,0;50,0

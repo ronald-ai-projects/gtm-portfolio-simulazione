@@ -1,0 +1,278 @@
+{
+  "name": "4.7 Risposta SmartLead (SIMULATA) → HubSpot",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "440cfde0-a48c-4905-bcfc-eab08d13ddaa",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\"event_type\": \"EMAIL_REPLY\", \"campaign_name\": \"Ripasso GTM - candidature (SIMULATO)\", \"lead_category\": \"Interested\", \"to_email\": \"contatto@prova.example.com\", \"reply_message\": \"Grazie per la mail, possiamo sentirci giovedi per una breve call?\", \"event_timestamp\": \"2026-11-30T15:00:00+01:00\", \"nome\": \"Prova Risposta Srl\", \"dominio\": \"prova.example.com\", \"segnali\": \"Risposta SmartLead SIMULATA (campagna Ripasso GTM): Interested - Grazie per la mail, possiamo sentirci giovedi per una breve call?\", \"punteggio\": 5, \"priorita\": \"Alta\", \"data_segnali\": \"30/11/2026\"}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "49b922c0-e1e2-40fc-835f-590fb2cdb5e2",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "company",
+        "operation": "searchByDomain",
+        "domain": "={{ $json.dominio }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "dcc8076a-355d-410d-a781-26c5150a647d",
+      "name": "Search for a company by Domain",
+      "alwaysOutputData": true,
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "CREDENZIALE_HUBSPOT",
+          "name": "CREDENZIALE_HUBSPOT"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "146264a1-7727-4161-8999-c6eeca517b9e",
+              "leftValue": "={{ $json.companyId }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        896,
+        0
+      ],
+      "id": "d03de965-93e4-4b74-af9b-9f13c376b083",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "company",
+        "name": "={{ $('Edit Fields').item.json.nome }}",
+        "additionalFields": {
+          "companyDomainName": "={{ $('Edit Fields').item.json.dominio }}",
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "punteggio_segnali",
+                "value": "={{ $('Edit Fields').item.json.punteggio }}"
+              },
+              {
+                "property": "priorita_segnali",
+                "value": "={{ $('Edit Fields').item.json.priorita }}"
+              }
+            ]
+          },
+          "description": "=Segnali ({{ $('Edit Fields').item.json.data_segnali }}): {{ $('Edit Fields').item.json.segnali }}",
+          "lifecycleStatus": "salesqualifiedlead"
+        }
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        1120,
+        96
+      ],
+      "id": "b71765e0-c3a7-410d-a90a-966bd61393a4",
+      "name": "Create a company",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "CREDENZIALE_HUBSPOT",
+          "name": "CREDENZIALE_HUBSPOT"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "company",
+        "operation": "update",
+        "companyId": {
+          "__rl": true,
+          "value": "={{ $json.companyId }}",
+          "mode": "id"
+        },
+        "updateFields": {
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "punteggio_segnali",
+                "value": "={{ $('Edit Fields').item.json.punteggio }}"
+              },
+              {
+                "property": "priorita_segnali",
+                "value": "={{ $('Edit Fields').item.json.priorita }}"
+              }
+            ]
+          },
+          "description": "=Segnali ({{ $('Edit Fields').item.json.data_segnali }}): {{ $('Edit Fields').item.json.segnali }}",
+          "lifecycleStatus": "salesqualifiedlead"
+        }
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        1120,
+        -96
+      ],
+      "id": "b3543fd6-773c-4737-9ec1-bd399f5945be",
+      "name": "Update a company",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "CREDENZIALE_HUBSPOT",
+          "name": "CREDENZIALE_HUBSPOT"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b807fd45-b540-4e13-b442-fab346ac7dc3",
+              "leftValue": "={{ $json.lead_category }}",
+              "rightValue": "Interested",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "4550a5f4-c786-4faf-ab3d-61dcf2e22202",
+      "name": "Filter"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search for a company by Domain": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Update a company",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Search for a company by Domain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
