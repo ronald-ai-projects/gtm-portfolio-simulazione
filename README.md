@@ -41,6 +41,7 @@ Claude e Claude Code · HubSpot CRM · Clay · Apify · n8n · Make · Google Sh
 | 07b | [La pipeline dall'inizio alla fine](07b-pipeline/) | HubSpot, n8n | 12 trattative gestite, tasso di vincita 67% |
 | 08 | [Misurare i risultati](08-misurare/) | Foglio di calcolo, Claude Code | Costo per meeting per campagna + dashboard |
 | 09 | [Progetto finale con Claude Code](09-progetto-finale/) | Claude Code, Google Sheets | 13 righe grezze → 10 agenzie con priorità + mappa, con un solo prompt |
+| Ripasso | [Ripasso del programma GTM Engineer di Data Masters](ripasso-data-masters/) | Clay, Apify, Crunchbase, Claude Code, n8n, HubSpot, SmartLead (solo documentazione) | Analisi dell'API SmartLead, flusso n8n → HubSpot e metriche di una campagna simulata e anonima |
 
 ## Da dove partire
 
