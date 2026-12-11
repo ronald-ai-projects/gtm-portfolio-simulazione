@@ -1,0 +1,231 @@
+{
+  "name": "R2 Segnali Digital Marketer Ads → HubSpot",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7305d8cd-e570-4646-9514-20a0e4de9421",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\"nome\": \"Azienda A\", \"dominio\": \"azienda-a.example\", \"segnali\": \"Ripasso 2 (Digital Marketer Ads): offerta aperta Meta Ads / TikTok Ads Advertising Specialist, da remoto (pagina candidature del sito); agenzia di 2-10 persone; decide il fondatore.\", \"punteggio\": 4, \"priorita\": \"Alta\", \"data_segnali\": \"11/12/2026\"}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d7f8c570-4420-4e51-b73a-64e184d26a46",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "company",
+        "operation": "searchByDomain",
+        "domain": "={{ $json.dominio }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "de72c287-bd0a-4d01-9189-ae5a63791eb0",
+      "name": "Search for a company by Domain",
+      "alwaysOutputData": true,
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "CREDENZIALE_HUBSPOT",
+          "name": "CREDENZIALE_HUBSPOT"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "146264a1-7727-4161-8999-c6eeca517b9e",
+              "leftValue": "={{ $json.companyId }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "132f5aed-b4f4-43d1-a482-e4f8299a615f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "company",
+        "name": "={{ $('Edit Fields').item.json.nome }}",
+        "additionalFields": {
+          "companyDomainName": "={{ $('Edit Fields').item.json.dominio }}",
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "punteggio_segnali",
+                "value": "={{ $('Edit Fields').item.json.punteggio }}"
+              },
+              {
+                "property": "priorita_segnali",
+                "value": "={{ $('Edit Fields').item.json.priorita }}"
+              }
+            ]
+          },
+          "description": "=Segnali ({{ $('Edit Fields').item.json.data_segnali }}): {{ $('Edit Fields').item.json.segnali }}"
+        }
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        96
+      ],
+      "id": "a9e5ab8c-1408-4e13-9b16-37b30cc50c3e",
+      "name": "Create a company",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "CREDENZIALE_HUBSPOT",
+          "name": "CREDENZIALE_HUBSPOT"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "company",
+        "operation": "update",
+        "companyId": {
+          "__rl": true,
+          "value": "={{ $json.companyId }}",
+          "mode": "id"
+        },
+        "updateFields": {
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "punteggio_segnali",
+                "value": "={{ $('Edit Fields').item.json.punteggio }}"
+              },
+              {
+                "property": "priorita_segnali",
+                "value": "={{ $('Edit Fields').item.json.priorita }}"
+              }
+            ]
+          },
+          "description": "=Segnali ({{ $('Edit Fields').item.json.data_segnali }}): {{ $('Edit Fields').item.json.segnali }}"
+        }
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "8e0d6c1d-1db3-4173-b579-7e72c68e0a8d",
+      "name": "Update a company",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "CREDENZIALE_HUBSPOT",
+          "name": "CREDENZIALE_HUBSPOT"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Search for a company by Domain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search for a company by Domain": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Update a company",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}

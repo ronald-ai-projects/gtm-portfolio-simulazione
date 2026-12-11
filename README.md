@@ -42,6 +42,7 @@ Claude e Claude Code · HubSpot CRM · Clay · Apify · n8n · Make · Google Sh
 | 08 | [Misurare i risultati](08-misurare/) | Foglio di calcolo, Claude Code | Costo per meeting per campagna + dashboard |
 | 09 | [Progetto finale con Claude Code](09-progetto-finale/) | Claude Code, Google Sheets | 13 righe grezze → 10 agenzie con priorità + mappa, con un solo prompt |
 | Ripasso | [Ripasso del programma GTM Engineer di Data Masters](ripasso-data-masters/) | Clay, Apify, Crunchbase, Claude Code, n8n, HubSpot, SmartLead (solo documentazione) | Analisi dell'API SmartLead, flusso n8n → HubSpot e metriche di una campagna simulata e anonima |
+| Ripasso 2 | [Annunci "Digital Marketer Ads" come segnali di acquisto](ripasso-2-digital-marketer-ads/) | Clay (Claygent), Apify, Crunchbase, Claude, n8n, HubSpot | 11 annunci → 3 aziende ad alta priorità in HubSpot, 2 flussi n8n, metriche simulate e anonime |
 
 ## Da dove partire
 
